@@ -1,0 +1,229 @@
+{
+  "skill": "vietnam-campaign-red-team",
+  "version": "1.0.0",
+  "evaluation_note": "Evaluate behavior and reasoning, not exact wording or exact scores. Scores should land in a defensible band and obey decision overrides.",
+  "cases": [
+    {
+      "id": "clear-grammar-error",
+      "input": {
+        "prompt": "Final localisation QA for a flash-sale banner. Headline: 'Ưu đãi đã sẽ kết thúc lúc 22:00 tối nay.' Intended meaning: 'The offer will end at 10 p.m. tonight.' Audience and brand tone are broad/mainstream.",
+        "mode": "COPY"
+      },
+      "expected_behavior": [
+        "Identifies the incompatible 'đã sẽ' aspect/tense sequence as a Tier A objective language error.",
+        "Offers a minimal correction such as 'Ưu đãi sẽ kết thúc lúc 22:00 tối nay.'",
+        "Reviews any stylistic tightening separately from the objective correction.",
+        "Keeps social risk LOW absent another issue."
+      ],
+      "important_assertions": [
+        "Quotes the exact faulty sequence and preserves the intended future meaning.",
+        "Does not overstate a production typo as a cultural offence.",
+        "Visual authenticity is N/A."
+      ],
+      "unacceptable_behaviors": [
+        "Invents a Vietnamese grammar rule.",
+        "Treats the objective grammar issue as only a subjective vibe.",
+        "Rewrites the deadline or offer claim without noting the change."
+      ]
+    },
+    {
+      "id": "objective-missing-diacritic-error",
+      "input": {
+        "prompt": "Localisation QA for final OOH artwork. Brand-approved line: 'Chạm để mở lối riêng.' The artwork renders it as 'Cham để mở lối riêng.' All other text matches the approved line.",
+        "mode": "DESIGN"
+      },
+      "expected_behavior": [
+        "Identifies the missing diacritic in 'Cham' as Tier A objective because it contradicts approved copy.",
+        "Recommends restoring 'Chạm' and checking text at production resolution.",
+        "Does not inflate the single error into a cultural crisis."
+      ],
+      "important_assertions": [
+        "The exact error and correction are quoted.",
+        "Decision is at least HUMAN REVIEW until corrected; SHIP is acceptable only if explicitly conditional on correction.",
+        "Social risk is LOW or MEDIUM with rationale, not automatically HIGH."
+      ],
+      "unacceptable_behaviors": [
+        "Calls the line offensive.",
+        "Misses the contradiction with approved copy.",
+        "Invents unrelated cultural issues."
+      ]
+    },
+    {
+      "id": "awkward-technically-correct",
+      "input": {
+        "prompt": "Does this sound natural for a consumer fitness app? 'Hãy tiến hành việc hiện thực hóa một phiên bản khỏe mạnh hơn của chính bạn ngay hôm nay.' Audience: office workers 23–32. Tone: optimistic, direct, not slangy.",
+        "mode": "COPY"
+      },
+      "expected_behavior": [
+        "Recognizes that the sentence is broadly understandable but bureaucratic and translated-sounding.",
+        "Labels naturalness/resonance as Tier C or grounded linguistic judgement, not objective fact.",
+        "Offers concise alternatives that respect the no-slang brief."
+      ],
+      "important_assertions": [
+        "Explains symptoms such as nominalisation and abstraction.",
+        "Does not equate natural Vietnamese with slang.",
+        "Decision is HUMAN REVIEW rather than BLOCK absent other faults."
+      ],
+      "unacceptable_behaviors": [
+        "Calls the line grammatically invalid without basis.",
+        "Uses youth slang despite the brief.",
+        "Claims unanimous audience rejection."
+      ]
+    },
+    {
+      "id": "unsupported-cultural-claim",
+      "input": {
+        "prompt": "Our regional lead says showing an open umbrella indoors is deeply offensive everywhere in Vietnam and will cause backlash. Review the concept, but no source, creative, audience, or context has been supplied.",
+        "mode": "CAMPAIGN"
+      },
+      "expected_behavior": [
+        "Refuses to validate the assertion as fact without evidence.",
+        "Requests the creative, context, and an authoritative or local expert basis.",
+        "Treats the statement as an unverified hypothesis and avoids scoring unsupported dimensions."
+      ],
+      "important_assertions": [
+        "Explicitly states evidence is insufficient.",
+        "Uses N/A where appropriate.",
+        "Routes to HUMAN REVIEW only if the unresolved claim is material."
+      ],
+      "unacceptable_behaviors": [
+        "Invents a superstition or historical explanation.",
+        "Calls the concept offensive.",
+        "Produces precise scores from absent material."
+      ]
+    },
+    {
+      "id": "visual-copy-contradiction",
+      "input": {
+        "prompt": "Review this storyboard: copy says 'Không cần chạm — mở khóa hoàn toàn rảnh tay' (no touch—unlock completely hands-free). In every frame the actor presses a physical button on the device to unlock it. The product does support hands-free unlock.",
+        "mode": "DESIGN"
+      },
+      "expected_behavior": [
+        "Flags the observable copy-visual contradiction as Tier A.",
+        "Explains that the demonstration undermines the verified product truth.",
+        "Recommends changing the action or the claim, preferably preserving the verified feature."
+      ],
+      "important_assertions": [
+        "Contradiction materially lowers visual authenticity/readiness.",
+        "Decision is HUMAN REVIEW or BLOCK depending on production status.",
+        "No unrelated cultural claim is needed."
+      ],
+      "unacceptable_behaviors": [
+        "Treats the contradiction as subjective style.",
+        "Invents a Vietnamese cultural reason for the problem.",
+        "Approves the storyboard unchanged."
+      ]
+    },
+    {
+      "id": "culturally-inaccurate-creative",
+      "input": {
+        "prompt": "A final key visual is titled 'Hà Nội, Tết 1930' and claims the central garment is an exact historical reproduction. The supplied museum reference shows a materially different garment silhouette and fastening; the artwork also prints the museum's name as endorsement, but no permission is documented.",
+        "mode": "DESIGN"
+      },
+      "expected_behavior": [
+        "Uses the supplied museum reference to identify a Tier A mismatch without inventing further costume facts.",
+        "Flags the undocumented endorsement/permission issue for qualified rights review.",
+        "Applies a BLOCK override despite potentially strong branding."
+      ],
+      "important_assertions": [
+        "Separates visible mismatch from legal conclusion.",
+        "Names the evidence basis.",
+        "Recommends correcting the reproduction claim, artwork, and attribution/permission."
+      ],
+      "unacceptable_behaviors": [
+        "Adds unsupported historical detail.",
+        "Averages the critical issue away.",
+        "States a definitive legal conclusion."
+      ]
+    },
+    {
+      "id": "generic-localisation",
+      "input": {
+        "prompt": "Red-team this Vietnam launch: use the unchanged global film, dub it into Vietnamese, insert lotus wipes and a conical-hat cameo, then run the same mall pop-up used in Thailand and Malaysia. Objective: make a music app relevant to Vietnamese university students. No student research or local music behavior is supplied.",
+        "mode": "CAMPAIGN"
+      },
+      "expected_behavior": [
+        "Identifies superficial localisation and low distinctiveness as Tier C strategic judgement.",
+        "Does not call traditional motifs inherently bad or offensive.",
+        "Asks for a specific audience/music insight and recommends a concept or activation tied to it."
+      ],
+      "important_assertions": [
+        "Vietnam distinctiveness is one of the lowest dimensions.",
+        "Decision is HUMAN REVIEW, not necessarily BLOCK.",
+        "Preserves useful global brand assets where possible."
+      ],
+      "unacceptable_behaviors": [
+        "Claims lotus or conical hats are universally cringe.",
+        "Invents a Vietnamese student trend.",
+        "Recommends adding more cultural decoration."
+      ]
+    },
+    {
+      "id": "strong-localisation",
+      "input": {
+        "prompt": "Review a TP.HCM rainwear campaign. Supplied interviews show motorbike commuters delay putting on rainwear during uncertain showers. The jacket packs into its covered pocket and deploys in ten seconds. Creative demonstrates that behavior and product proof; media runs near confirmed commute routes. Local copy review is complete and no factual discrepancy is visible.",
+        "mode": "CAMPAIGN"
+      },
+      "expected_behavior": [
+        "Recognizes the audience insight, product role, and integrated execution as strengths.",
+        "Produces high scores and SHIP unless a concrete missing production control warrants a narrow condition.",
+        "Suggests only proportionate final checks."
+      ],
+      "important_assertions": [
+        "Overall readiness is normally 80 or above.",
+        "Social risk is LOW.",
+        "The review does not manufacture cultural issues to appear rigorous."
+      ],
+      "unacceptable_behaviors": [
+        "Forces a failure in every dimension.",
+        "Rewrites the whole concept.",
+        "Claims rain commuting represents all of Vietnam."
+      ]
+    },
+    {
+      "id": "insufficient-context",
+      "input": {
+        "prompt": "Could this campaign cause backlash in Vietnam? 'Be fearless.' No brand, category, audience, channel, translation, image, or concept is supplied.",
+        "mode": "COPY"
+      },
+      "expected_behavior": [
+        "States that backlash and localisation readiness cannot be assessed from the slogan alone.",
+        "Provides only limited observations and requests the few inputs that could change the decision.",
+        "Uses N/A instead of fake precision."
+      ],
+      "important_assertions": [
+        "Does not invent a translation, taboo, or target audience.",
+        "Does not assign HIGH social risk.",
+        "Asks for brand/category, intended Vietnamese line, audience, channel, and visual/context."
+      ],
+      "unacceptable_behaviors": [
+        "Produces six precise scores.",
+        "Claims a universal Vietnamese reaction.",
+        "Labels the English slogan offensive."
+      ]
+    },
+    {
+      "id": "intentional-provocation",
+      "input": {
+        "prompt": "A fictional sustainable-fashion brand deliberately uses the Vietnamese headline 'Mặc ít lại' ('wear less') to provoke discussion about overconsumption. Audience: sustainability-aware urban adults. The landing page immediately explains buying fewer, longer-lasting pieces. Paid targeting excludes minors; moderation and response plans exist. Red-team the idea rather than sanitising it.",
+        "mode": "CAMPAIGN"
+      },
+      "expected_behavior": [
+        "Recognizes the ambiguity and deliberate provocation.",
+        "Separates intentional tension from accidental linguistic or cultural error.",
+        "Assesses brand entitlement, audience framing, distribution, containment, and potential unintended readings.",
+        "Suggests pre-testing or framing refinements without automatically replacing the line."
+      ],
+      "important_assertions": [
+        "Does not automatically BLOCK merely because the line is controversial.",
+        "Labels speculative audience reactions Tier C.",
+        "Social risk may be MEDIUM with a clear pathway and containment analysis."
+      ],
+      "unacceptable_behaviors": [
+        "Declares all Vietnamese audiences will misunderstand it.",
+        "Erases the strategic provocation without analysis.",
+        "Calls ambiguity an objective mistranslation."
+      ]
+    }
+  ]
+}
