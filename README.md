@@ -64,7 +64,7 @@ Every issue is also classified by evidence quality:
 
 This prevents subjective opinions such as “this feels cringe” from being presented as cultural fact.
 
-## Installation
+## How to install
 
 ### Codex
 
@@ -86,7 +86,7 @@ Restart/reload your agent session if necessary.
 
 No backend, database or API key is required for the base skill.
 
-## Usage
+## How to use
 
 Attach your campaign assets and ask naturally:
 
@@ -108,7 +108,7 @@ cultural risk and campaign readiness.
 
 The skill automatically determines whether it is reviewing **copy, design, campaign strategy, or a combination of them**.
 
-## Improving the skill
+## How to improve the skill
 
 The skill is intentionally designed to improve through better context rather than more complicated infrastructure.
 
@@ -187,25 +187,6 @@ AI review
 → add eval
 → retest
 ```
-
-The goal is **not to teach the model everything about Vietnamese culture**.
-
-The goal is to progressively encode the judgement patterns that a strong local marketing team actually uses.
-
-## Future extensions
-
-The base version deliberately has no backend.
-
-If the workflow proves useful, it can later become:
-
-* a Canva App that reviews selected designs
-* a campaign approval workflow
-* a shared internal localisation knowledge base
-* a brand-specific review agent
-* a system that learns from approved/rejected campaigns
-* a multi-market red-team framework for other countries
-
-The Agent Skill should remain the core reasoning layer even if interfaces are added later.
 
 ## Philosophy
 
