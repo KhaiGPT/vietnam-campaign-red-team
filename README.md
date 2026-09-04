@@ -146,14 +146,3 @@ bad output
 ```
 
 You can also add brand-specific context such as tone, audience, previous campaigns and approved terminology.
-
-## Later
-
-If the skill proves useful, the same logic can later sit inside:
-
-* a Canva App
-* a campaign approval workflow
-* a brand-specific marketing agent
-* a multi-market localisation checker
-
-For now, the skill itself is enough for a working demo.
