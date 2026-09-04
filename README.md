@@ -1,197 +1,159 @@
 # Vietnam Campaign Red Team
 
-An Agent Skill for reviewing marketing campaigns before they launch in Vietnam.
+A Codex skill for checking whether a campaign is actually ready for Vietnam.
 
-It acts like a **localisation red team** rather than a translator: reviewing Vietnamese copy, creative assets, campaign concepts and activations for language quality, cultural accuracy, local relevance, brand fit and potential backlash.
+It reviews copy, visuals and campaign ideas for:
 
-The core question it tries to answer is:
+* awkward Vietnamese
+* cultural mistakes
+* weak localisation
+* off-brand execution
+* generic “could run in any SEA market” creative
+* obvious social/backlash risks
 
-> **Would a strong Vietnam country marketing team confidently approve this before it goes live?**
+It then gives you:
 
-## What it reviews
+* a 0–100 readiness score
+* what works
+* what is risky
+* what to fix first
+* `SHIP` / `HUMAN REVIEW` / `BLOCK`
 
-The skill can work with:
+## Install
 
-* Vietnamese marketing copy
-* Social posts and ads
-* Images and design screenshots
-* Campaign briefs and concepts
-* Launch activations and events
-* Global campaigns being adapted for Vietnam
-
-It reviews campaigns across six dimensions:
-
-* **Language** — correctness, naturalness, tone and translated-sounding copy
-* **Cultural fit** — references, customs, history, symbolism and context
-* **Visual authenticity** — whether imagery makes sense in the Vietnamese context
-* **Brand fit** — whether localisation still feels like the original brand
-* **Audience resonance** — whether the execution makes sense for the intended Vietnamese audience
-* **Vietnam distinctiveness** — whether the campaign feels genuinely made for Vietnam rather than globally produced creative with Vietnamese decoration added
-
-It then returns:
-
-`SHIP` / `HUMAN REVIEW` / `BLOCK`
-
-alongside scores, critical findings and recommended fixes.
-
-## How it works
-
-The skill performs several independent review passes rather than asking the model for one generic opinion.
-
-```text
-Campaign
-   ↓
-Vietnamese language review
-   ↓
-Cultural accuracy review
-   ↓
-Visual localisation review
-   ↓
-Brand + audience review
-   ↓
-Social/backlash red team
-   ↓
-Vietnam distinctiveness review
-   ↓
-Readiness decision
-```
-
-Every issue is also classified by evidence quality:
-
-* **Tier A — Objective:** factual, linguistic or demonstrable errors
-* **Tier B — Grounded:** supported cultural or brand judgement
-* **Tier C — Subjective:** creative judgement or hypothesis
-
-This prevents subjective opinions such as “this feels cringe” from being presented as cultural fact.
-
-## How to install
-
-### Codex
-
-Copy the entire skill folder into your Codex skills directory:
+Copy the skill into your Codex skills folder:
 
 ```bash
 mkdir -p ~/.codex/skills
 cp -R vietnam-campaign-red-team ~/.codex/skills/
 ```
 
-Or keep it as a project-level Agent Skill if your environment uses `.agents/skills/`:
+Or install it at project level:
 
 ```bash
 mkdir -p .agents/skills
 cp -R vietnam-campaign-red-team .agents/skills/
 ```
 
-Restart/reload your agent session if necessary.
+No backend or database required.
 
-No backend, database or API key is required for the base skill.
+## How-tos
 
-## How to use
-
-Attach your campaign assets and ask naturally:
+### Review a social post
 
 ```text
-Red-team this campaign for Vietnam before it ships.
+Review this Facebook post for Vietnam.
+
+Check the Vietnamese copy, tone and whether anything feels awkward or overly translated.
 ```
 
-Or provide more context:
+### Review a design
 
 ```text
-Review this Canva Vietnam campaign.
+Red-team this creative for Vietnam.
 
-Objective: Increase Canva AI adoption.
-Audience: Vietnamese young professionals.
-
-Check the attached copy and creative for localisation quality,
-cultural risk and campaign readiness.
+Check the text, imagery, cultural references and whether it actually feels locally made.
 ```
 
-The skill automatically determines whether it is reviewing **copy, design, campaign strategy, or a combination of them**.
-
-## How to improve the skill
-
-The skill is intentionally designed to improve through better context rather than more complicated infrastructure.
-
-The highest-value improvements are:
-
-### 1. Add real examples
-
-Add examples of:
-
-* campaigns that performed well locally
-* campaigns that received criticism
-* awkward localisation
-* strong Vietnamese copy
-* culturally inaccurate visuals
-* campaigns approved by experienced local marketers
-
-Positive examples matter just as much as failures.
-
-### 2. Improve reference files
-
-Update the files inside `/references` when you discover better rules, research or recurring failure patterns.
-
-Avoid adding broad claims such as:
-
-> “Vietnamese consumers prefer X.”
-
-Prefer specific, evidence-backed guidance with clear limitations.
-
-### 3. Add brand context
-
-For a specific company, add:
+### Review a campaign
 
 ```text
-references/brand-context.md
+Review this campaign before launch in Vietnam.
+
+Objective: drive Canva AI adoption
+Audience: young professionals
+Assets: attached
+
+Tell me what works, what could go wrong and whether you would ship it.
 ```
 
-Include:
-
-* positioning
-* brand voice
-* target audiences
-* approved terminology
-* previous campaigns
-* visual principles
-* global vs local constraints
-
-This substantially improves brand-fit evaluation.
-
-### 4. Expand evals
-
-Whenever the skill produces a bad judgement, turn that failure into an eval case.
-
-For example:
+### Check localisation quality
 
 ```text
-Problem:
-Skill incorrectly flagged intentional slang as bad Vietnamese.
+This was adapted from a global campaign.
 
-Expected:
-Recognise intentional informal register and evaluate whether it fits
-the stated audience instead of treating it as an error.
+Tell me where the localisation feels genuine vs where it feels like simple translation.
 ```
 
-Over time, the eval set should become the main protection against the skill becoming overconfident or generic.
-
-### 5. Use human feedback
-
-The strongest refinement loop is:
+### Check copy only
 
 ```text
-AI review
-→ local marketer reviews AI judgement
-→ record disagreement
+Does this Vietnamese copy sound natural?
+
+Don't rewrite everything. Only flag lines that actually need fixing and give better options.
+```
+
+### Check cultural accuracy
+
+```text
+Review this visual for Vietnamese cultural accuracy.
+
+Separate factual mistakes from subjective creative opinions.
+```
+
+### Check backlash risk
+
+```text
+Red-team this campaign for possible social backlash in Vietnam.
+
+Only flag realistic risks. Don't manufacture controversy.
+```
+
+### Compare two versions
+
+```text
+Compare these two Vietnam campaign versions.
+
+Which one feels more locally relevant and why?
+```
+
+### Review an event idea
+
+```text
+Review this launch event concept for Vietnam.
+
+Check whether the theme, experience and takeaways feel memorable or generic.
+```
+
+### Review a whole campaign set
+
+```text
+Review these 6 assets as one campaign.
+
+Look for inconsistent tone, weak localisation, repeated creative problems and anything that should block launch.
+```
+
+## Improving it
+
+The easiest way to make the skill better is to feed it better examples.
+
+Add:
+
+* good Vietnam campaigns
+* bad localisation examples
+* approved brand copy
+* campaigns that got criticised
+* examples where the skill made the wrong call
+
+When it gets something wrong:
+
+```text
+bad output
 → identify why
-→ update reference/rule/example
-→ add eval
-→ retest
+→ update rule/reference
+→ add an eval case
+→ test again
 ```
 
-## Philosophy
+You can also add brand-specific context such as tone, audience, previous campaigns and approved terminology.
 
-Good localisation is not:
+## Later
 
-**Global campaign + Vietnamese translation + áo dài + lotus flowers.**
+If the skill proves useful, the same logic can later sit inside:
 
-Good localisation preserves what makes the brand distinctive while making the **insight, language and execution feel intentionally relevant to the market**.
+* a Canva App
+* a campaign approval workflow
+* a brand-specific marketing agent
+* a multi-market localisation checker
+
+For now, the skill itself is enough for a working demo.
